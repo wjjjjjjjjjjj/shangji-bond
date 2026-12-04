@@ -82,7 +82,6 @@
 body:has(#home:not([hidden])) .whatsapp-link { display: none; }
 body:has(#home:not([hidden])) .footer { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
 .footer-contact .company-name { margin-bottom: .4rem; }
-.company-name span { display: block; color: var(--mint); font-size: .875rem; margin-top: .15rem; }
 @media (max-width: 680px) {
   .detail-layout { grid-template-areas: "summary" "photo" "information"; }
   .detail-copy { display: contents; }
