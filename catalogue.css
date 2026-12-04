@@ -20,7 +20,6 @@
 
 .utility-links { display: flex; align-items: center; gap: 1.5rem; }
 .utility-links .whatsapp-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; font-weight: 650; }
-.detail-copy .inquiry-button { margin: 0 0 1.5rem; max-width: 100%; white-space: normal; }
 .footerrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: clamp(1.5rem, 4vw, 4rem); }
 .footer-contact h2 { margin-bottom: .5rem; font-size: 1rem; color: white; }
 .footer-contact address { display: grid; justify-items: start; gap: .35rem; font-style: normal; overflow-wrap: anywhere; }
@@ -37,4 +36,60 @@
   .utility .wrap > span { font-size: 11px; }
   .utility-links .whatsapp-link { min-height: 44px; white-space: nowrap; }
   .footerrow { grid-template-columns: 1fr; }
+}
+
+/* WhatsApp contact actions */
+.wa-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .65rem 1.2rem;
+  border: 1px solid rgba(0,0,0,.1);
+  border-radius: 999px;
+  background: #08734f;
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wa-mark { display: block; width: 24px; height: 24px; flex: none; }
+.wa-launcher {
+  position: fixed;
+  right: max(clamp(16px, 2.5vw, 40px), env(safe-area-inset-right));
+  bottom: calc(clamp(16px, 2.5vw, 32px) + env(safe-area-inset-bottom));
+  z-index: 20;
+  min-height: 54px;
+  padding-inline: 1rem 1.25rem;
+  box-shadow: 0 0 0 2px #fff, 0 5px 20px rgb(18 54 43 / 22%);
+}
+.wa-launcher .wa-mark { width: 27px; height: 27px; }
+.wa-product { margin-top: .25rem; box-shadow: 0 2px 5px rgb(18 54 43 / 14%); }
+.detail-information { margin-top: 1.5rem; }
+.wa-action:visited { color: #fff; }
+.wa-action:active { background: #044b33; }
+.wa-action:focus-visible, #view .wa-action:focus-visible {
+  outline: 3px solid #153f33;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px white;
+}
+@media (hover: hover) {
+  .wa-action:hover { color: white; background: #065c40; }
+}
+body:has(#home:not([hidden])) .whatsapp-link { display: none; }
+body:has(#home:not([hidden])) .footer { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+.footer-contact .company-name { margin-bottom: .4rem; }
+.company-name span { display: block; color: var(--mint); font-size: .875rem; margin-top: .15rem; }
+@media (max-width: 680px) {
+  .detail-layout { grid-template-areas: "summary" "photo" "information"; }
+  .detail-copy { display: contents; }
+  .detail-summary { grid-area: summary; }
+  .detail-image { grid-area: photo; }
+  .detail-information { grid-area: information; margin-top: 0; }
+  .detail-information > h2:first-child { margin-top: 0; }
+  .wa-launcher { min-height: 48px; padding: .6rem 1rem; }
+  .wa-launcher .wa-mark { width: 24px; height: 24px; }
 }
